@@ -6,6 +6,7 @@ const soundCloudEmbedUrl =
   "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftenzev-798404097&color=%237c3aed&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false";
 const spotifyEmbedUrl =
   "https://open.spotify.com/embed/artist/5Q3lvmE7z6fHSIv9bF2KJ6?utm_source=generator&si=1e92974845dc4917";
+const spotifyUrl = "https://open.spotify.com/intl-fr/artist/5Q3lvmE7z6fHSIv9bF2KJ6";
 const youtubeUrl = "https://www.youtube.com/@TenZev-dj";
 const instagramUrl = "https://www.instagram.com/tenzev";
 const linktreeUrl = "https://linktr.ee/TenZev";
@@ -82,6 +83,7 @@ const tenzevPressKitFr: PressKitConfig = {
     { label: "Instagram", href: instagramUrl, icon: "instagram", iconOnly: true },
     { label: "SoundCloud", href: soundCloudUrl, icon: "soundcloud", iconOnly: true },
     { label: "YouTube", href: youtubeUrl, icon: "youtube", iconOnly: true },
+    { label: "Spotify", href: spotifyUrl, icon: "spotify", iconOnly: true },
   ],
   heroVariants: {
     impact: {
