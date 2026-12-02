@@ -314,6 +314,8 @@ export type PressKitConfig = {
     useThemeColor?: boolean;
     /** Optionnel : photo affichée à côté du lecteur sur grand écran (xl), pour combler l'espace quand il n'y a qu'un lecteur. */
     sideImage?: { src: string; alt: string; position?: string };
+    /** Optionnel : titre et texte à gauche, lecteur dans la colonne de droite (desktop). */
+    playerRight?: boolean;
   };
   brands: {
     eyebrow: string;

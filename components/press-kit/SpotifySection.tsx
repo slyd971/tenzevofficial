@@ -16,8 +16,8 @@ export function SpotifySection({ spotify }: SpotifySectionProps) {
       className="relative scroll-mt-24 overflow-hidden bg-black px-4 pb-8 pt-10 md:px-6 md:pb-16 md:pt-20"
     >
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-5 md:gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-start">
+      <div className={`relative mx-auto max-w-7xl${spotify.playerRight ? " lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-12" : ""}`}>
+        <div className={spotify.playerRight ? "grid gap-5 md:gap-8" : "grid gap-5 md:gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-start"}>
           <div>
             <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--pk-accent)] md:mb-4 md:text-xs md:tracking-[0.4em]">
               {spotify.eyebrow}
@@ -38,7 +38,7 @@ export function SpotifySection({ spotify }: SpotifySectionProps) {
         <div className={spotify.sideImage ? "xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] xl:gap-6" : undefined}>
         <MobileCarousel
           label={spotify.title}
-          className={`no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 ${spotify.sideImage ? "" : "xl:grid-cols-3"}`}
+          className={`no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:mt-10${spotify.playerRight ? " lg:mt-0" : ""} md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 ${spotify.sideImage ? "" : "xl:grid-cols-3"}`}
         >
           {spotify.playlists.map((playlist) => (
             <div

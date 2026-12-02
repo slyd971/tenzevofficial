@@ -319,6 +319,7 @@ const tenzevPressKitFr: PressKitConfig = {
       },
     ],
     badgeLabel: "Artiste",
+    playerRight: true,
   },
   brands: {
     eyebrow: "Marques",
