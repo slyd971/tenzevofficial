@@ -38,7 +38,7 @@ export function SpotifySection({ spotify }: SpotifySectionProps) {
         <div className={spotify.sideImage ? "xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] xl:gap-6" : undefined}>
         <MobileCarousel
           label={spotify.title}
-          className={`no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:mt-10${spotify.playerRight ? " lg:mt-0" : ""} md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 ${spotify.sideImage ? "" : "xl:grid-cols-3"}`}
+          className={`no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:mt-10${spotify.playerRight ? " lg:mt-0" : ""} md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 ${spotify.sideImage || spotify.playerRight ? "" : "xl:grid-cols-3"}`}
         >
           {spotify.playlists.map((playlist) => (
             <div
