@@ -9,7 +9,7 @@ import { djslydClient, djslydEnClient } from "@/data/clients/djslyd";
 import { paulKeranneClient } from "@/data/clients/paul-keranne";
 import { silverDjClient } from "@/data/clients/silver-dj";
 import { soyumiClient } from "@/data/clients/soyumi";
-import { tenzevClient, tenzevEnClient } from "@/data/clients/tenzev";
+import { tenzevClient } from "@/data/clients/tenzev";
 import { wayansClient, wayansEnClient } from "@/data/clients/wayans";
 import { yoruboyDjClient } from "@/data/clients/yoruboy-dj";
 import type { ClientConfig } from "@/data/clients/types";
@@ -31,7 +31,6 @@ export const clientRegistry = [
   wayansClient,
   wayansEnClient,
   tenzevClient,
-  tenzevEnClient,
 ] as const;
 
 export type ClientSlug = (typeof clientRegistry)[number]["slug"];

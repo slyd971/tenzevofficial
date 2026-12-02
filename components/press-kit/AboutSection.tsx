@@ -17,7 +17,8 @@ const COLLAPSED_PARAGRAPHS = 1;
 export function AboutSection({ about, slydPoster = false, collapseOnDesktop = false, language = "fr" }: AboutSectionProps) {
   const [expanded, setExpanded] = useState(false);
   const bioId = useId();
-  const collapsible = slydPoster && about.paragraphs.length > COLLAPSED_PARAGRAPHS;
+  const collapsible = (slydPoster || Boolean(about.collapsible)) && about.paragraphs.length > COLLAPSED_PARAGRAPHS;
+  collapseOnDesktop = collapseOnDesktop || Boolean(about.collapsible);
 
   return (
     <section

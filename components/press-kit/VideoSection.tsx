@@ -28,6 +28,7 @@ export function VideoSection({ videos, maxItems }: VideoSectionProps) {
   const [durations, setDurations] = useState<Record<string, number>>({});
   const displayedVideos =
     typeof maxItems === "number" ? videos.items.slice(0, maxItems) : videos.items;
+  const isFewVideos = displayedVideos.length < 3;
 
   const pauseOtherVideos = (currentVideoId: string) => {
     Object.entries(videoRefs.current).forEach(([videoId, element]) => {
@@ -167,7 +168,7 @@ export function VideoSection({ videos, maxItems }: VideoSectionProps) {
         <MobileCarousel
           label={videos.title}
           onActiveChange={() => pauseOtherVideos("")}
-          className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 items-stretch gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0"
+          className={`no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 items-stretch gap-3 overflow-x-auto px-4 md:mx-0 md:snap-none md:gap-5 md:overflow-visible md:px-0 ${isFewVideos ? "md:flex md:justify-center" : "md:grid md:grid-cols-3"}`}
         >
           {displayedVideos.map((video) => {
             const hasPoster = Boolean(video.poster);
@@ -178,7 +179,7 @@ export function VideoSection({ videos, maxItems }: VideoSectionProps) {
             return (
               <article
                 key={video.id}
-                className="group flex w-[78%] max-w-[22rem] shrink-0 snap-start flex-col only:mx-auto only:w-full md:mx-auto md:h-full md:w-full overflow-hidden rounded-[1.3rem] border border-white/10 bg-white/[0.03] shadow-xl shadow-black/20 backdrop-blur-sm transition hover:border-[rgb(var(--pk-accent-rgb)/0.4)] md:max-w-none md:rounded-[1.7rem]"
+                className={`group flex w-[78%] max-w-[22rem] shrink-0 snap-start flex-col only:mx-auto only:w-full ${isFewVideos ? "md:mx-0" : "md:mx-auto"} md:h-full ${isFewVideos ? "md:w-[calc((100%-2.5rem)/3)]" : "md:w-full"} overflow-hidden rounded-[1.3rem] border border-white/10 bg-white/[0.03] shadow-xl shadow-black/20 backdrop-blur-sm transition hover:border-[rgb(var(--pk-accent-rgb)/0.4)] md:max-w-none md:rounded-[1.7rem]`}
               >
                 <div className={`relative ${aspectClass} bg-black`}>
                   {video.source === "youtube" ? (

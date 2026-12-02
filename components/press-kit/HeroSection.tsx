@@ -288,7 +288,7 @@ function HeroVariantBody({
 
             <h1 className="mt-5 text-[2.8rem] font-black uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:mt-7 md:text-7xl xl:text-[7.2rem]">
               {hero.title}
-              <span className="mt-2 block text-[var(--pk-accent)] md:mt-3">{hero.accent}</span>
+              <span className={`mt-2 block text-[var(--pk-accent)] md:mt-3 ${hero.accentClassName ?? ""}`}>{hero.accent}</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/78 md:mt-7 md:text-xl md:leading-8">
@@ -372,12 +372,15 @@ function HeroVariantBody({
       >
         <div className={`absolute inset-x-0 ${hero.fullScreen ? (light ? "top-[69px] h-[50svh] md:inset-y-0 md:left-[38%] md:top-0 md:h-auto" : "top-[69px] h-[80svh] md:inset-y-0 md:left-[38%] md:h-auto") : "inset-y-0"}`}>
           {hasHeroImage ? (
+<picture className="contents">
+              {hero.image.mobileSrc ? <source media="(max-width: 767px)" srcSet={hero.image.mobileSrc} /> : null}
             <img
               src={hero.image.src}
               alt={hero.image.alt}
-              className={`h-full w-full object-cover${hero.image.shiftX ? " md:translate-x-[var(--hero-shift)]" : ""}`}
-              style={{ height: "100%", objectPosition: hero.image.position ?? "center", ...(hero.image.shiftX ? ({ "--hero-shift": hero.image.shiftX } as React.CSSProperties) : {}), ...(light ? { maskImage: "linear-gradient(to right, transparent 0%, #000 22%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 22%)" } : {}) }}
+              className={`h-full w-full object-cover${hero.image.shiftX ? " md:translate-x-[var(--hero-shift)]" : ""}${hero.image.mobilePosition ? " [object-position:var(--hero-pos-m)] md:[object-position:var(--hero-pos-d)]" : ""}`}
+              style={{ height: "100%", ...(hero.image.mobilePosition ? ({ "--hero-pos-m": hero.image.mobilePosition, "--hero-pos-d": hero.image.position ?? "center" } as React.CSSProperties) : { objectPosition: hero.image.position ?? "center" }), ...(hero.image.shiftX ? ({ "--hero-shift": hero.image.shiftX } as React.CSSProperties) : {}), ...(light ? { maskImage: "linear-gradient(to right, transparent 0%, #000 22%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 22%)" } : {}) }}
             />
+            </picture>
           ) : (
             <div className="h-full w-full bg-[var(--pk-bg)]" />
           )}
@@ -413,10 +416,10 @@ function HeroVariantBody({
               </div>
             )}
 
-            <h1 className="mt-5 text-[2.9rem] font-black uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:mt-7 md:text-7xl xl:text-[7.4rem]">
+            <h1 className={`mt-5 text-[2.9rem] font-black uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:mt-7 md:text-7xl xl:text-[7.4rem] ${hero.titleClassName ?? ""}`}>
               {hero.title}
               {hero.accent && (
-                <span className="mt-2 block text-[var(--pk-accent)] md:mt-3">{hero.accent}</span>
+                <span className={`mt-2 block text-[var(--pk-accent)] md:mt-3 ${hero.accentClassName ?? ""}`}>{hero.accent}</span>
               )}
             </h1>
 
@@ -432,7 +435,7 @@ function HeroVariantBody({
               </p>
             )}
 
-            <div className={`mt-7 flex flex-wrap gap-2.5 md:mt-9 md:gap-3 ${compactMobile ? "mt-auto justify-center pt-8 md:mt-9 md:justify-start md:pt-0" : ""}`}>
+            <div className={`mt-7 flex flex-wrap gap-2.5 md:mt-9 md:gap-3 ${compactMobile ? "mt-auto justify-center pt-8 md:mt-9 md:justify-start md:pt-0" : ""} ${hero.ctasClassName ?? ""}`}>
               {hero.ctas.map((cta) => (
                 <a
                   key={cta.href}

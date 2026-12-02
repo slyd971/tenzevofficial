@@ -122,6 +122,12 @@ export type PressKitConfig = {
       title: string;
       /** Optionnel : classes Tailwind ajoutées au bloc texte du hero (ex. padding-top pour descendre titre et sous-titre). */
       contentClassName?: string;
+      /** Optionnel : classes du sous-titre (accent) du hero. */
+      accentClassName?: string;
+      /** Optionnel : classes du titre (h1) du hero. */
+      titleClassName?: string;
+      /** Optionnel : classes du conteneur des boutons (CTA) du hero. */
+      ctasClassName?: string;
       fullScreen?: boolean;
       /** Optionnel (hero plein écran) : fond clair uni (hex) à gauche de la photo, textes sombres, aucun voile noir ; la photo est décalée à droite. */
       lightBackdrop?: string;
@@ -141,6 +147,10 @@ export type PressKitConfig = {
         badge: string;
         caption: string;
         position?: string;
+        /** Optionnel : position de la photo sur mobile (< md), si différente de `position`. */
+        mobilePosition?: string;
+        /** Optionnel : image dédiée au mobile (< md). */
+        mobileSrc?: string;
         /** Optionnel : décale la photo vers la droite sur desktop (ex. "12%"), pour le hero plein écran. */
         shiftX?: string;
       };
@@ -166,6 +176,8 @@ export type PressKitConfig = {
     supportingText: string;
     tags: string[];
     paragraphs: string[];
+    /** Optionnel : bio repliée (1er paragraphe) avec bouton « Voir plus », mobile et desktop. */
+    collapsible?: boolean;
   };
   clubs: {
     eyebrow: string;

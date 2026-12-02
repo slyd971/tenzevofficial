@@ -4,14 +4,22 @@ import type { ClientConfig } from "@/data/clients/types";
 const soundCloudUrl = "https://soundcloud.com/tenzev-798404097";
 const soundCloudEmbedUrl =
   "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftenzev-798404097&color=%237c3aed&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false";
+const spotifyEmbedUrl =
+  "https://open.spotify.com/embed/artist/5Q3lvmE7z6fHSIv9bF2KJ6?utm_source=generator&si=1e92974845dc4917";
 const youtubeUrl = "https://www.youtube.com/@TenZev-dj";
 const instagramUrl = "https://www.instagram.com/tenzev";
 const linktreeUrl = "https://linktr.ee/TenZev";
 const bookingEmail = "Madagency75@outlook.com";
 const whatsappUrl = "https://wa.me/33611785224";
 
-const heroImage = "/tenzev/photos/tenzev-01.jpg";
-const heroPosition = "50% 30%";
+const heroImage = "/tenzev/photos/tenzev-hero.jpg";
+const heroPosition = "62% 30%";
+const heroPositionMobile = "50% 0%";
+const heroImageMobile = "/tenzev/photos/tenzev-hero-mobile.jpg";
+const heroTitleClass =
+  "text-[5.4rem]! sm:text-[6.4rem]! md:text-[7.5rem]! lg:text-[9rem]! xl:text-[11rem]!";
+const heroAccentClass =
+  "whitespace-pre-line tracking-[0.08em]! text-[1.2rem]! leading-[1.05]! sm:text-[1.5rem]! md:text-[1.7rem]! xl:text-[2.1rem]!";
 
 const heroCtas: PressKitConfig["heroVariants"]["impact"]["ctas"] = [
   { label: "Booker TENZEV", href: "#contact", variant: "primary" },
@@ -59,7 +67,9 @@ const tenzevPressKitFr: PressKitConfig = {
       { label: "Références", href: "#clubs" },
       { label: "Galerie", href: "#gallery" },
       { label: "Vidéos", href: "#videos" },
+      { label: "YouTube", href: "#youtube" },
       { label: "Son", href: "#sound" },
+      { label: "Spotify", href: "#spotify" },
       { label: "Contact", href: "#contact" },
     ],
     cta: {
@@ -82,12 +92,17 @@ const tenzevPressKitFr: PressKitConfig = {
       fullScreen: true,
       hideDesktopRightFade: true,
       description: "",
+      accentClassName: heroAccentClass,
+      titleClassName: heroTitleClass,
+      ctasClassName: "justify-center md:justify-start",
       image: {
         src: heroImage,
         alt: "Portrait de TenZev, capuche grise et casque autour du cou, sur fond noir",
         badge: "TenZev • Toulouse",
         caption: "L'univers mélodique qui fait voyager jusqu'au dernier drop",
         position: heroPosition,
+        mobilePosition: heroPositionMobile,
+        mobileSrc: heroImageMobile,
       },
       ctas: heroCtas,
       stats: heroStats,
@@ -98,12 +113,17 @@ const tenzevPressKitFr: PressKitConfig = {
       accent: "MELODIC HOUSE,\nPROGRESSIVE & TECHNO",
       layout: "interactive",
       description: "",
+      accentClassName: heroAccentClass,
+      titleClassName: heroTitleClass,
+      ctasClassName: "justify-center md:justify-start",
       image: {
         src: heroImage,
         alt: "Portrait de TenZev, capuche grise et casque autour du cou, sur fond noir",
         badge: "TenZev • Toulouse",
         caption: "Intense, passionné, créatif",
         position: heroPosition,
+        mobilePosition: heroPositionMobile,
+        mobileSrc: heroImageMobile,
       },
       ctas: heroCtas,
       stats: heroStats,
@@ -113,14 +133,19 @@ const tenzevPressKitFr: PressKitConfig = {
       title: "TENZEV",
       accent: "MELODIC HOUSE,\nPROGRESSIVE & TECHNO",
       layout: "showcase",
-      contentClassName: "pt-[42vh]! md:pt-16! lg:pt-32!",
+      contentClassName: "pt-[42vh]! text-center md:text-left md:pt-4! md:-translate-y-6 lg:pt-4! lg:-translate-y-10",
       description: "",
+      accentClassName: heroAccentClass,
+      titleClassName: heroTitleClass,
+      ctasClassName: "justify-center md:justify-start",
       image: {
         src: heroImage,
         alt: "Portrait de TenZev, capuche grise et casque autour du cou, sur fond noir",
         badge: "TenZev • Toulouse",
         caption: "Basé à Toulouse, disponible partout en France et à l'international",
         position: heroPosition,
+        mobilePosition: heroPositionMobile,
+        mobileSrc: heroImageMobile,
       },
       ctas: heroCtas,
       stats: heroStats,
@@ -134,6 +159,7 @@ const tenzevPressKitFr: PressKitConfig = {
     signatureQuote:
       "Je transporte les gens et je les fais voyager dans mon univers, jusqu'à leur faire aimer un style qu'ils n'écoutaient jamais.",
     supportingText: "Intense, passionné, créatif.",
+    collapsible: true,
     tags: [
       "Melodic House",
       "Progressive",
@@ -208,8 +234,8 @@ const tenzevPressKitFr: PressKitConfig = {
     ],
   },
   sound: {
-    eyebrow: "Son",
-    title: "À l'écoute.",
+    eyebrow: "SoundCloud",
+    title: "Les derniers remix et sets de TenZev",
     paragraphs: [
       "Melodic House, Progressive, Techno et Electro House : des sets pensés comme un voyage, qui montent en puissance jusqu'au dernier drop.",
       "Retrouvez les mixes de TenZev sur SoundCloud et ses clips sur YouTube.",
@@ -245,12 +271,54 @@ const tenzevPressKitFr: PressKitConfig = {
       },
     ],
   },
+  youtube: {
+    mobileSlider: true,
+    eyebrow: "YouTube",
+    title: "TenZev sur YouTube.",
+    description: "Les derniers remix et edits de TenZev.",
+    items: [
+      {
+        id: "tenzev-youtube-1",
+        source: "youtube",
+        title: "TenZev — ReGen (edit mix)",
+        description: "",
+        embedUrl: "https://www.youtube.com/embed/JIP3lrUA7TI",
+      },
+      {
+        id: "tenzev-youtube-2",
+        source: "youtube",
+        title: "TenZev — Abyss (edit mix)",
+        description: "",
+        embedUrl: "https://www.youtube.com/embed/7DdkVVDMq0k",
+      },
+      {
+        id: "tenzev-youtube-3",
+        source: "youtube",
+        title: "TenZev — Collision (edit mix)",
+        description: "",
+        embedUrl: "https://www.youtube.com/embed/NQYrUbZYT38",
+      },
+    ],
+    cta: {
+      label: "Chaîne YouTube",
+      href: youtubeUrl,
+      external: true,
+      variant: "secondary",
+    },
+  },
   spotify: {
     eyebrow: "Spotify",
-    title: "Spotify",
-    description: "",
-    playlists: [],
-    badgeLabel: "Playlist",
+    title: "TenZev sur Spotify",
+    description: "Retrouvez les titres et remix de TenZev sur Spotify.",
+    playlists: [
+      {
+        id: "tenzev-spotify-artist",
+        title: "TenZev",
+        embedUrl: spotifyEmbedUrl,
+        height: 352,
+      },
+    ],
+    badgeLabel: "Artiste",
   },
   brands: {
     eyebrow: "Marques",
@@ -285,20 +353,6 @@ const tenzevPressKitFr: PressKitConfig = {
         icon: "whatsapp",
         external: true,
       },
-      {
-        label: "Instagram",
-        value: "@tenzev",
-        href: instagramUrl,
-        icon: "instagram",
-        external: true,
-      },
-      {
-        label: "YouTube",
-        value: "@TenZev-dj",
-        href: youtubeUrl,
-        icon: "youtube",
-        external: true,
-      },
     ],
   },
   gallery: {
@@ -318,249 +372,6 @@ const tenzevPressKitFr: PressKitConfig = {
       { src: "/tenzev/press/entrevue-la-soiree.jpg", alt: "Article du magazine Entrevue sur la soirée, avec Matthieu Donelly, champion de France", size: "md:col-span-2", previewOnly: false },
       { src: "/tenzev/press/entrevue-happy-voice.jpg", alt: "Article du magazine Entrevue sur la soirée Happy Voice So Beautiful", size: "md:col-span-2" },
     ],
-  },
-};
-
-const heroCtasEn: PressKitConfig["heroVariants"]["impact"]["ctas"] = [
-  { label: "Book TENZEV", href: "#contact", variant: "primary" },
-  {
-    label: "Listen to TenZev",
-    href: soundCloudUrl,
-    variant: "secondary",
-    external: true,
-  },
-];
-
-const heroStatsEn: PressKitConfig["heroVariants"]["impact"]["stats"] = [
-  { value: "2010", label: "Movida Corona French champion" },
-  { value: "4th", label: "Best DJ in Europe" },
-  { value: "11.1K", label: "TikTok followers" },
-  { value: "10+", label: "Years on stage" },
-];
-
-const heroImageAltEn = "Portrait of TenZev in a grey hoodie with headphones around his neck, on a black background";
-
-const galleryAltEn: Record<string, string> = {
-  "tenzev-01": "Portrait of TenZev in a grey hoodie with headphones around his neck",
-  "tenzev-02": "TenZev seen from behind, walking at night under string lights",
-  "tenzev-03": "TenZev lying on a black pebble beach at sunset",
-  "tenzev-04": "TenZev at the decks during the Movida Corona final",
-  "tenzev-05": "TenZev holding the Movida Corona national finalist sign",
-  "tenzev-06": "Black and white shot of TenZev leaning over the decks in a club",
-  "tenzev-07": "Black and white shot of TenZev posing with an Audiophony player",
-  "entrevue-la-soiree": "Entrevue magazine feature on the party, with Matthieu Donelly, French champion",
-  "entrevue-happy-voice": "Entrevue magazine feature on the Happy Voice So Beautiful party",
-};
-
-const tenzevPressKitEn: PressKitConfig = {
-  ...tenzevPressKitFr,
-  metadata: {
-    title: "TenZev Press Kit | Melodic House, Progressive & Techno DJ",
-    description:
-      "TenZev, DJ, producer and remixer based in Toulouse: Melodic House, Progressive, Techno and Electro House. Movida Corona French champion, Nikki Beach, Caves du Roy, Network. Booking.",
-  },
-  ui: {
-    openMenuLabel: "Open menu",
-    closeMenuLabel: "Close menu",
-    galleryViewLabel: "View",
-    galleryDownloadLabel: "Download",
-    galleryCloseLabel: "Close gallery",
-    galleryPreviousLabel: "Previous image",
-    galleryNextLabel: "Next image",
-  },
-  artist: {
-    ...tenzevPressKitFr.artist,
-    stageLabel: "DJ • Producer • Melodic House, Progressive & Techno",
-  },
-  navigation: {
-    items: [
-      { label: "About", href: "#about" },
-      { label: "References", href: "#clubs" },
-      { label: "Gallery", href: "#gallery" },
-      { label: "Videos", href: "#videos" },
-      { label: "Sound", href: "#sound" },
-      { label: "Contact", href: "#contact" },
-    ],
-    cta: { label: "Book TENZEV", href: "#contact", variant: "primary" },
-  },
-  heroVariants: {
-    impact: {
-      ...tenzevPressKitFr.heroVariants.impact,
-      image: {
-        ...tenzevPressKitFr.heroVariants.impact.image,
-        alt: heroImageAltEn,
-        caption: "A melodic universe that takes you all the way to the last drop",
-      },
-      ctas: heroCtasEn,
-      stats: heroStatsEn,
-    },
-    interactive: {
-      ...tenzevPressKitFr.heroVariants.interactive,
-      image: {
-        ...tenzevPressKitFr.heroVariants.interactive.image,
-        alt: heroImageAltEn,
-        caption: "Intense, passionate, creative",
-      },
-      ctas: heroCtasEn,
-      stats: heroStatsEn,
-    },
-    showcase: {
-      ...tenzevPressKitFr.heroVariants.showcase,
-      image: {
-        ...tenzevPressKitFr.heroVariants.showcase.image,
-        alt: heroImageAltEn,
-        caption: "Based in Toulouse, available across France and abroad",
-      },
-      ctas: heroCtasEn,
-      stats: heroStatsEn,
-      footerNote: "Scroll to explore",
-    },
-  },
-  about: {
-    ...tenzevPressKitFr.about,
-    eyebrow: "About",
-    title: "A melodic journey,\nright to the last drop",
-    signatureLabel: "Signature",
-    signatureQuote:
-      "I take people on a journey through my world, until they love a style they never listened to before.",
-    supportingText: "Intense, passionate, creative.",
-    paragraphs: [
-      "DJ, producer and remixer, TenZev (formerly Matthieu Donelly) has been moving crowds for more than ten years. Spotted by Spanish DJ Wally Lopez, he won the French championship title at the Movida Corona contest, in partnership with Fun Radio and hosted by Dario, then represented France in Berlin against the 22 best DJs in Europe. He took 4th place there, which brought him international recognition. He also finished 4th best French DJ at the Deejaylive contest.",
-      "On the club circuit, he has played prestigious venues: Les Planches (Deauville), Le Network (Lille), Nikki Beach and Les Caves du Roy (Saint-Tropez), La Fabrick (Aix-en-Provence), and abroad L'Asiana and Private Club (Berlin), Le Loft (Sweden) and Pink Elephant (New York). He has shared the bill with Wally Lopez, David Vendetta, Laurent Wolf and Fedde Le Grand.",
-      "After more than ten years of career, he stepped away from the electro scene for family reasons. He returned in 2025, reinventing himself in a musical universe built on travel and emotion, through Progressive, Melodic House and Techno: TenZev was born.",
-      "Very active on TikTok for the past year, he has won the trust and enthusiasm of a community that grows every day, through his lives and posts. A safe bet, who stands out through his technique on the decks and a spellbinding, punchy, explosive programming right to the last drop.",
-    ],
-  },
-  clubs: {
-    eyebrow: "References",
-    title: "Clubs, festivals and stages.",
-    description:
-      "From the French Riviera to the nights of Berlin and New York, a path built over more than ten years.",
-    regions: [
-      {
-        title: "Clubs in France",
-        icon: "map-pin",
-        items: [
-          "Studio 79 — Paris",
-          "Les Caves du Roy — Saint-Tropez",
-          "Nikki Beach — Saint-Tropez",
-          "Les Planches — Deauville",
-          "Le Network — Lille",
-          "La Fabrick — Aix-en-Provence",
-        ],
-      },
-      {
-        title: "International",
-        icon: "globe",
-        items: [
-          "L'Asiana — Berlin",
-          "Private Club — Berlin",
-          "Le Loft — Sweden",
-          "Pink Elephant — New York",
-        ],
-      },
-      {
-        title: "Contests and festivals",
-        icon: "globe",
-        items: [
-          "Movida Corona — French champion, 4th best DJ in Europe (Berlin, 2010)",
-          "Deejaylive — 4th best French DJ (2010)",
-          "Temple Beach Party — Saint-Cyprien",
-          "Electro Beach — Port-Barcarès",
-          "Entrevue parties — regular guest",
-          "Happy Voice So Beautiful — created and organised",
-        ],
-      },
-      {
-        title: "Shared line-ups",
-        icon: "globe",
-        items: ["Wally Lopez", "David Vendetta", "Laurent Wolf", "Fedde Le Grand"],
-      },
-      {
-        title: "Formats",
-        icon: "globe",
-        items: [
-          "Clubs",
-          "Private parties",
-          "Festivals",
-          "Radio / live stream",
-          "Corporate and institutional events",
-        ],
-      },
-    ],
-  },
-  sound: {
-    ...tenzevPressKitFr.sound,
-    eyebrow: "Sound",
-    title: "Listen in.",
-    paragraphs: [
-      "Melodic House, Progressive, Techno and Electro House: sets designed as a journey, building up to the last drop.",
-      "Find TenZev's mixes on SoundCloud and his clips on YouTube.",
-    ],
-    cta: {
-      label: "Listen on SoundCloud",
-      href: soundCloudUrl,
-      external: true,
-    },
-    embedTitle: "TenZev on SoundCloud",
-  },
-  videos: {
-    eyebrow: "Videos",
-    title: "His world in images.",
-    description: "Teasers and excerpts to discover TenZev.",
-    items: [
-      {
-        id: "tenzev-video-1",
-        title: "Promo — all tracks",
-        description: "A preview of TenZev's tracks.",
-        src: "/tenzev/videos/promo-all-tracks.mp4",
-        poster: "/tenzev/videos/promo-all-tracks-poster.jpg",
-        aspect: "portrait",
-      },
-      {
-        id: "tenzev-video-2",
-        title: "Promo — clip",
-        description: "An excerpt of TenZev's visual world.",
-        src: "/tenzev/videos/promo-clip.mp4",
-        poster: "/tenzev/videos/promo-clip-poster.jpg",
-        aspect: "portrait",
-      },
-    ],
-  },
-  brands: {
-    ...tenzevPressKitFr.brands,
-    eyebrow: "Brands",
-    title: "Brands and partners.",
-    itemLabel: "Brand",
-  },
-  contact: {
-    ...tenzevPressKitFr.contact,
-    eyebrow: "Contact",
-    title: "Booking and enquiries.",
-    description:
-      "For a club date, a festival, a private party, a corporate event or a live stream: TenZev's booking is handled by his manager, Krysten Halphen.",
-  },
-  gallery: {
-    ...tenzevPressKitFr.gallery,
-    eyebrow: "Gallery",
-    title: "Gallery",
-    description: "Portraits, stages and memories of TenZev.",
-    homepageTitle: "Visual universe",
-    homepageCtaLabel: "Open the gallery",
-    images: tenzevPressKitFr.gallery.images.map((image) => {
-      const key = image.src.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
-      return { ...image, alt: galleryAltEn[key] ?? image.alt };
-    }),
-  },
-  footer: {
-    availabilityText:
-      "Available for clubs, festivals, private events and corporate events.",
-    navigationLabel: "Navigation",
-    socialLabel: "Socials",
-    bookingLabel: "Booking",
-    languageLabel: "Language",
-    fullGalleryLabel: "Full gallery",
-    allVideosLabel: "All videos",
   },
 };
 
@@ -602,44 +413,6 @@ const tenzevKeywords = [
   "DJ press kit",
 ];
 
-export const tenzevEnClient: ClientConfig = {
-  ...tenzevBaseClient,
-  slug: "tenzev-en",
-  tagline: "DJ • Producer • Melodic House, Progressive & Techno",
-  category: "Melodic House / Progressive / Techno DJ",
-  description:
-    "Toulouse-based DJ, producer and remixer, TenZev plays Melodic House, Progressive, Techno and Electro House. Movida Corona French champion.",
-  longBio: tenzevPressKitEn.about.paragraphs.join(" "),
-  gallery: tenzevPressKitEn.gallery.images,
-  services: [
-    {
-      title: "Clubs",
-      description: "Melodic house, progressive and techno sets for club dancefloors in France and abroad.",
-    },
-    {
-      title: "Festivals and live streams",
-      description: "Festival slots, radio and live stream sets.",
-    },
-    {
-      title: "Private and corporate events",
-      description: "Private parties and corporate or institutional events.",
-    },
-  ],
-  seo: {
-    title: tenzevPressKitEn.metadata.title,
-    description: tenzevPressKitEn.metadata.description,
-    keywords: tenzevKeywords,
-    ogImage: "/opengraph-image",
-    canonical: "https://tenzevofficial.presskit.fr/",
-  },
-  pressKit: tenzevPressKitEn,
-  hideFromSwitcher: true,
-  languageSwitch: [
-    { label: "FR", href: "/", clientSlug: "tenzev" },
-    { label: "EN", href: "/en", active: true },
-  ],
-};
-
 export const tenzevClient: ClientConfig = {
   ...tenzevBaseClient,
   slug: "tenzev",
@@ -671,8 +444,4 @@ export const tenzevClient: ClientConfig = {
     canonical: "https://tenzevofficial.presskit.fr/",
   },
   pressKit: tenzevPressKitFr,
-  languageSwitch: [
-    { label: "FR", href: "/", active: true },
-    { label: "EN", href: "/en", clientSlug: "tenzev-en" },
-  ],
 };
