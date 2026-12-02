@@ -46,6 +46,7 @@ silver-dj
 yoruboy-dj
 paul-keranne
 arthur-chaps
+tenzev
 ```
 
 If the deployment URL already matches a configured `domain` or
