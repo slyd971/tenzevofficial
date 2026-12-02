@@ -444,6 +444,7 @@ export const tenzevClient: ClientConfig = {
     description: tenzevPressKitFr.metadata.description,
     keywords: tenzevKeywords,
     ogImage: "/opengraph-image",
+    favicon: "/tenzev/favicon/favicon.ico",
     canonical: "https://tenzevofficial.presskit.fr/",
   },
   pressKit: tenzevPressKitFr,
